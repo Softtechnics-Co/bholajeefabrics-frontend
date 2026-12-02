@@ -72,7 +72,7 @@ export default function HeroSlider() {
 
   // desktop banner ab hamesha center-crop — ratio-based switching hata di,
   // isse image dependably "set" dikhti he chahe original photo ka shape kuch bhi ho
-  const desktopPosClass = 'md:object-top'
+  const desktopPosClass = 'md:object-center'
 
   const crystalButtonStyle: React.CSSProperties = {
     background:           'rgba(255,255,255,0.16)',
@@ -107,18 +107,11 @@ export default function HeroSlider() {
           className="absolute inset-0 overflow-hidden transition-opacity duration-700"
           style={{ opacity: i === current ? 1 : 0 }}
         >
-          {/* Desktop: blurred backdrop so the full image fits without empty bars */}
-          <img
-            src={slide.image.url}
-            alt=""
-            aria-hidden="true"
-            className="hidden md:block absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-50"
-          />
           <img
             key={i === current ? `zoom-${current}` : 'static'}
             src={slide.image.url}
             alt={slide.heading1 || 'Slide'}
-            className={`relative w-full h-full object-cover object-top md:object-cover ${desktopPosClass}`}
+            className={`w-full h-full object-cover object-top ${desktopPosClass}`}
             onLoad={(e) => handleImgLoad(slide._id, e)}
             style={{
               transformOrigin: 'center center',
