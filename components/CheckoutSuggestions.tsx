@@ -51,8 +51,7 @@ export default function CheckoutSuggestions({
   return (
     <div className="mt-10 pt-6 border-t border-gray-100">
       <p className="text-sm font-semibold text-gray-800 mb-1">Also take these with you</p>
-      <p className="text-xs text-gray-400 mb-4">Ye bhi saath le jayein</p>
-
+     
       <div className="grid grid-cols-2 gap-3">
         {suggestions.map(p => {
           const img = p.images?.[0] || p.image
