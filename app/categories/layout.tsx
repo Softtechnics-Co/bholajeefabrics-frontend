@@ -1,11 +1,31 @@
 import type { Metadata } from 'next'
 
-export const metadata: Metadata = {
-  title: 'Categories',
-  description: 'Browse BholaJee Fabrics categories — premium suiting fabrics, shalwar kameez, wedding and casual wear.',
-  alternates: { canonical: '/categories' },
+type Props = {
+  children: React.ReactNode
+  params: Promise<{ slug: string }>
 }
 
-export default function Layout({ children }: { children: React.ReactNode }) {
+function titleFromSlug(slug: string) {
+  return decodeURIComponent(slug)
+    .split('-')
+    .filter(Boolean)
+    .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ')
+}
+
+// Har category ka apna title aur canonical URL (parent /categories layout ko override karta hai)
+export async function generateMetadata({ params }: { params: Props['params'] }): Promise<Metadata> {
+  const { slug } = await params
+  const name = titleFromSlug(slug)
+  const path = `/categories/${slug}`
+  return {
+    title: `${name} | Buy Online`,
+    description: `Shop ${name} fabric from BholaJee Fabrics, Karachi. Cash on Delivery available.`,
+    alternates: { canonical: path },
+    openGraph: { title: `${name} | BholaJee Fabrics`, url: path, type: 'website' },
+  }
+}
+
+export default function CategoryLayout({ children }: Props) {
   return <>{children}</>
 }
