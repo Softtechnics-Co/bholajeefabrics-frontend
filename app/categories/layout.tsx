@@ -16,9 +16,14 @@ function titleFromSlug(slug: string) {
 // Har category ka apna title aur canonical URL (parent /categories layout ko override karta hai)
 export async function generateMetadata({ params }: { params: Props['params'] }): Promise<Metadata> {
   const { slug } = await params
+  // Agar slug na mile to galat "undefined" title/canonical na banne den
+  if (!slug || slug === 'undefined') {
+    return { title: 'Categories', alternates: { canonical: '/categories' } }
+  }
   const name = titleFromSlug(slug)
   const path = `/categories/${slug}`
   return {
+    // Template layout mein " | BholaJee Fabrics" pehle se add hota hai
     title: `${name} | Buy Online`,
     description: `Shop ${name} fabric from BholaJee Fabrics, Karachi. Cash on Delivery available.`,
     alternates: { canonical: path },
