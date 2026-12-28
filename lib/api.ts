@@ -576,6 +576,12 @@ function getImageUrl(img: any): string {
   return img.url || ''
 }
 
+function startingPrice(p: any): number {
+  // Storefront par hamesha sab se kam size ka price dikhao (rate x meter ke hisaab se)
+  const prices = (p.sizes || []).map((s: any) => Number(s.price)).filter((n: number) => n > 0)
+  return prices.length ? Math.min(...prices) : p.price
+}
+
 function mapProduct(p: any): Product {
   const imageUrls: string[] = (p.images || []).map(getImageUrl).filter(Boolean)
 
@@ -583,7 +589,7 @@ function mapProduct(p: any): Product {
     id:             p._id || p.id,
     name:           p.name,
     slug:           p.slug || p._id || p.id,
-    price:          p.price,
+    price:          startingPrice(p),
     originalPrice:  p.originalPrice || undefined,
     image:          imageUrls[0] || '',
     images:         imageUrls,
