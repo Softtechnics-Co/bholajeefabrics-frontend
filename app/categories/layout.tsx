@@ -26,6 +26,6 @@ export async function generateMetadata({ params }: { params: Props['params'] }):
   }
 }
 
-export default function CategoryLayout({ children }: Props) {
+export default function CategoryLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>
 }
