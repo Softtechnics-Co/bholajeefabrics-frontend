@@ -9,7 +9,7 @@ import ShinyText from '@/components/reactbits/ShinyText'
 import Aurora from '@/components/reactbits/Aurora'
 import BlurText from '@/components/reactbits/BlurText'
 
-const cinzel = Cinzel({ subsets: ['latin'], weight: ['600', '700'] })
+const cinzel = Cinzel({ subsets: ['latin'], weight: '700' })
 const vibes  = Great_Vibes({ subsets: ['latin'], weight: '400' })
 
 const GOLDS = ['#EDE7FA', '#B98FD1', '#D8C2EC', '#ffffff']
