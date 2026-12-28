@@ -44,6 +44,22 @@ function OrderSuccessContent() {
     }
   }, [id, trackingFromUrl])
 
+  // Meta Purchase event: har order par sirf ek dafa (refresh par duplicate na ho)
+  useEffect(() => {
+    if (!order?._id) return
+    const key = `fb_purchase_${order._id}`
+    try {
+      if (sessionStorage.getItem(key)) return
+      sessionStorage.setItem(key, '1')
+    } catch {}
+    window.fbq?.('track', 'Purchase', {
+      value: Number(order.totalAmount) || 0,
+      currency: 'PKR',
+      content_type: 'product',
+      num_items: Array.isArray(order.items) ? order.items.length : undefined,
+    })
+  }, [order])
+
   function copyTracking() {
     if (!trackingNumber) return
     navigator.clipboard.writeText(trackingNumber)

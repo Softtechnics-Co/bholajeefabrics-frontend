@@ -6,12 +6,20 @@ import { ChevronRight } from 'lucide-react'
 
 interface Slider {
   _id:        string
-  image:      { url: string }
+  image?:     { url: string }
+  video?:     { url: string }
   heading1:   string
   heading2:   string
   heading3:   string
   buttonText: string
   buttonLink: string
+}
+
+// Cloudinary URL ko size ke hisaab se chhota/bada karta hai (desktop 1500, mobile 750).
+// Non-Cloudinary URL jaisa hai waisa hi rehta hai.
+function sizedUrl(url: string, width: number) {
+  if (!url || !url.includes('/upload/')) return url
+  return url.replace('/upload/', `/upload/w_${width},c_limit,f_auto,q_auto/`)
 }
 
 // clamp so extreme portrait/landscape uploads don't blow up the mobile box
@@ -72,7 +80,6 @@ export default function HeroSlider() {
 
   // desktop banner ab hamesha center-crop — ratio-based switching hata di,
   // isse image dependably "set" dikhti he chahe original photo ka shape kuch bhi ho
-  const desktopPosClass = 'md:object-center'
 
   const crystalButtonStyle: React.CSSProperties = {
     background:           'rgba(255,255,255,0.16)',
@@ -107,17 +114,43 @@ export default function HeroSlider() {
           className="absolute inset-0 overflow-hidden transition-opacity duration-700"
           style={{ opacity: i === current ? 1 : 0 }}
         >
-          <img
-            key={i === current ? `zoom-${current}` : 'static'}
-            src={slide.image.url}
-            alt={slide.heading1 || 'Slide'}
-            className={`w-full h-full object-cover object-top ${desktopPosClass}`}
-            onLoad={(e) => handleImgLoad(slide._id, e)}
-            style={{
-              transformOrigin: 'center center',
-              animation: i === current ? 'kenburnsZoom 6s ease-out forwards' : 'none',
-            }}
-          />
+          {/* Desktop: blurred backdrop so the full image fits without empty bars */}
+          {slide.image?.url && (
+            <img
+              src={slide.image.url}
+              alt=""
+              aria-hidden="true"
+              className="hidden md:block absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-50"
+            />
+          )}
+          {slide.video?.url ? (
+            <video
+              key={i === current ? `vid-${current}` : 'vid-static'}
+              src={slide.video.url}
+              poster={slide.image?.url || undefined}
+              autoPlay={i === current}
+              muted
+              loop
+              playsInline
+              preload="auto"
+              className="relative w-full h-full object-cover object-top md:object-cover"
+            />
+          ) : slide.image?.url ? (
+          <picture className="contents">
+            <source media="(min-width: 768px)" srcSet={sizedUrl(slide.image.url, 1500)} />
+            <img
+              key={i === current ? `zoom-${current}` : 'static'}
+              src={sizedUrl(slide.image.url, 750)}
+              alt={slide.heading1 || 'Slide'}
+              className={`relative w-full h-full object-cover object-top md:object-contain md:object-center md:[animation:none!important]`}
+              onLoad={(e) => handleImgLoad(slide._id, e)}
+              style={{
+                transformOrigin: 'center center',
+                animation: i === current ? 'kenburnsZoom 6s ease-out forwards' : 'none',
+              }}
+            />
+          </picture>
+          ) : null}
         </div>
       ))}
 

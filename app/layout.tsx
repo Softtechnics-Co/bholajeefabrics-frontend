@@ -8,6 +8,7 @@ import './globals.css'
 import CardTransitionOverlay from '@/components/CardTransitionOverlay'
 import ScrollProgress from '@/components/motion/ScrollProgress'
 import { SHOP_PHONE_TEL, SHOP_ADDRESS } from '@/lib/siteConfig'
+import MetaPixel from '@/components/MetaPixel'
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://bholajeefabrics-frontend.vercel.app').replace(/\/$/, '')
 
@@ -65,6 +66,7 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth" className="bg-dawraz-white">
       <body className="font-sans antialiased bg-dawraz-white text-dawraz-charcoal flex flex-col min-h-screen">
+        <MetaPixel />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <Suspense fallback={null}>
           <ScrollRestoration />
