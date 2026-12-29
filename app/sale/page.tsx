@@ -50,14 +50,14 @@ export default function SalePage() {
           <p className="text-gray-400 text-[11px] font-bold tracking-[0.3em] uppercase">Sale</p>
         </div>
         <h1 className="text-2xl md:text-4xl font-black text-black/80 uppercase tracking-widest mb-4">
-          Sale Abhi Active Nahi Hai
+        Sale is currently inactive
         </h1>
         <p className="text-gray-400 text-sm max-w-xs leading-relaxed mb-8">
-          Ye page abhi available nahi he. Jald wapas aayein!
+          We will be back soon with some amazing discounted products. Stay tuned!
         </p>
         <Link href="/"
           className="inline-flex items-center gap-1.5 text-[#3F2A56] font-semibold text-sm hover:text-[#DC2626] transition-colors">
-          <ChevronLeft size={15} /> Home par wapas jayein
+          <ChevronLeft size={15} /> Back to Home
         </Link>
       </div>
     )
@@ -113,7 +113,7 @@ export default function SalePage() {
                 Sale
               </h2>
               <p className="text-gray-400 text-sm max-w-xs leading-relaxed">
-                Abhi koi discounted product available nahi he.<br />Jald aa rahe hain — stay tuned!
+                We will be back soon with some amazing discounted products. Stay tuned!
               </p>
             </div>
           ) : (
