@@ -1,7 +1,7 @@
 import { Category, Product, Order, Cart } from './types'
 import { getCartItemImage } from './cartImage'
 
-const BASE_URL = (process.env.NEXT_PUBLIC_API_URL || 'https://bholajeefabrics-backend.vercel.app').replace(/\/$/, '')
+const BASE_URL = (process.env.NEXT_PUBLIC_API_URL || 'https://bholajeefabrics-website-backend.duckdns.org').replace(/\/$/, '')
 
 async function apiFetch<T>(
   path: string,
