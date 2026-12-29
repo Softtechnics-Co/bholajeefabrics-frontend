@@ -49,7 +49,7 @@ export default function ExchangePolicyPage() {
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.4 }}
           className="bg-[#3F2A56]/5 border border-[#3F2A56]/10 rounded-2xl p-5">
           <p className="font-semibold text-[#3F2A56] mb-1">📞 WhatsApp us for exchange requests:</p>
-          <p className="text-[#3F2A56] font-bold">0332 2230254</p>
+          <p className="text-[#3F2A56] font-bold"> 0302 8575398</p>
         </motion.div>
       </div>
     </div>

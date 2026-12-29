@@ -1,8 +1,8 @@
 // BholaJee Fabrics — shop contact details (ek jagah se sab pages me use hote hain)
-export const SHOP_PHONE_DISPLAY = '0332 2230254'
-export const SHOP_PHONE_RAW     = '03322230254'
-export const SHOP_PHONE_TEL     = '+923322230254'
-export const SHOP_PHONE_WA      = '923322230254'
+export const SHOP_PHONE_DISPLAY = ' 0302 8575398'
+export const SHOP_PHONE_RAW     = '03028575398'
+export const SHOP_PHONE_TEL     = '+923028575398'
+export const SHOP_PHONE_WA      = '923028575398'
 
 export const SHOP_ADDRESS = 'Cochinwala Market, Saleh Muhammad St, Kharadar Bunder Quarter, Karachi'
 export const SHOP_MAP_URL = 'https://maps.google.com/maps?q=Cochinwala+Market,+Saleh+Muhammad+St,+Kharadar+Bunder+Quarter,+Karachi'

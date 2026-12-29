@@ -40,7 +40,7 @@ export default function PrivacyPolicyPage() {
         </motion.div>
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.4 }}
           className="bg-[#3F2A56]/5 border border-[#3F2A56]/10 rounded-2xl p-5">
-          <p className="text-xs text-gray-500">For privacy concerns, contact us on WhatsApp: <strong className="text-[#3F2A56]">0332 2230254</strong></p>
+          <p className="text-xs text-gray-500">For privacy concerns, contact us on WhatsApp: <strong className="text-[#3F2A56]"> 0302 8575398</strong></p>
         </motion.div>
       </div>
     </div>

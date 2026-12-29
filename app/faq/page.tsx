@@ -147,7 +147,7 @@ const faqs = [
       {
         question: 'How can I contact customer support?',
         answer:
-          'WhatsApp or call us on 0332 2230254, or use the Contact page. You can also email bholajeefabrics1@gmail.com. We reply within 24 hours.'
+          'WhatsApp or call us on  0302 8575398, or use the Contact page. You can also email bholajeefabrics1@gmail.com. We reply within 24 hours.'
       }
     ]
   }

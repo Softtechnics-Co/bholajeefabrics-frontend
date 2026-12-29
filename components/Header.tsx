@@ -188,7 +188,7 @@ export default function Header({ onCartOpen }: HeaderProps) {
     router.push('/')
   }
 
-  const [whatsappNumber, setWhatsappNumber] = useState('923322230254')
+  const [whatsappNumber, setWhatsappNumber] = useState('9203028575398')
   useEffect(() => {
     try {
       const saved = localStorage.getItem('dawraz_store_settings_v2')
